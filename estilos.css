@@ -1,0 +1,247 @@
+:root {
+  color-scheme: dark;
+  --text: #f8f5ff;
+  --text-soft: #ded5ed;
+  --muted: #b5a7cc;
+  --accent: #d6bdff;
+  --border: #ffffff20;
+  --card: rgba(255, 255, 255, .0552);
+  font-family: "Aptos", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  line-height: 1.55;
+  background: #160d35;
+  isolation: isolate;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(13, 8, 35, .13), rgba(13, 8, 35, .30)), url("spacebackground.png") center / cover no-repeat;
+}
+select { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; transition: background .18s, transform .18s, color .18s; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+a, select { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #e8d5ff; outline-offset: 4px; }
+
+.site-shell {
+  width: min(100% - 48px, 1040px);
+  margin: auto;
+  padding: 24px 0 0;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 12px 10px 14px;
+  margin: 0 0 26px auto;
+  background: rgba(28, 18, 48, .8464);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+}
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+.language-picker {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: #ffffff0b;
+  border-radius: 10px;
+  padding: 7px 10px 7px 12px;
+}
+.language-picker select {
+  min-width: 96px;
+  max-width: 110px;
+  padding-right: 28px;
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+}
+.language-picker option { background: #251b38; }
+.github-button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #ffffff0b;
+}
+.github-button img { width: 18px; filter: brightness(0) invert(1); }
+.github-button:hover { background: #ffffff20; }
+
+.page-layout { display: grid; gap: 20px; }
+.panel {
+  background: linear-gradient(135deg, rgba(31, 20, 53, .8832), rgba(24, 16, 42, .8832));
+  border-radius: 22px;
+  padding: 26px 30px;
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+.hero-card { padding: 36px 36px 26px; overflow: hidden; }
+.hero-main {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 34px;
+  align-items: center;
+}
+.hero-portrait { display: grid; justify-items: center; gap: 8px; align-content: center; }
+.avatar-wrap { position: relative; width: 148px; height: 148px; border-radius: 50%; }
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #31214e;
+  border: 3px solid #21152f;
+}
+.avatar-fallback { padding: 22px; image-rendering: pixelated; }
+.profile-handle { font-size: 13px; color: var(--muted); }
+.profile-location { display: flex; gap: 5px; align-items: center; color: var(--text-soft); font-size: 13px; }
+.location-icon { width: 14px; filter: brightness(0) invert(1); opacity: .75; }
+.hero-copy h1 {
+  font-size: clamp(44px, 6vw, 74px);
+  line-height: 1.06;
+  letter-spacing: -.065em;
+  font-weight: 800;
+  margin: 5px 0 10px;
+}
+.about-card { margin-top: 14px; }
+.about-card__body { color: var(--text-soft); font-size: 15px; max-width: 650px; }
+.profile-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.profile-primary, .profile-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 10px 19px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.profile-primary { background: #d8bdff; color: #2c174b; }
+.profile-primary:hover { transform: translateY(-2px); }
+.profile-secondary { background: rgba(255, 255, 255, .0736); color: var(--text); }
+.hero-stats { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border); }
+.profile-modding { display: flex; justify-content: space-between; align-items: center; gap: 22px; }
+.download-lines { display: flex; gap: 12px; flex: 1; }
+.download-lines a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  background: var(--card);
+  border-radius: 13px;
+  font-weight: 700;
+  font-size: 15px;
+  flex: 1;
+}
+.platform-mini { width: 30px; height: 30px; object-fit: contain; }
+.modding-logos { display: flex; align-items: center; gap: 12px; }
+.hytale-logo { width: 138px; max-height: 44px; object-fit: contain; }
+.crafter-icon { width: 35px; height: 35px; object-fit: contain; }
+
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.section-heading h2 { font-size: 23px; letter-spacing: -.035em; font-weight: 750; line-height: 1.25; }
+.experience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.experience-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 17px 15px;
+  min-width: 0;
+}
+.experience-logo { width: 56px; height: 56px; flex: 0 0 56px; object-fit: cover; border-radius: 18px; background: #140f20; }
+.experience-card h3, .project-info h3 { font-size: 17px; line-height: 1.35; letter-spacing: -.025em; font-weight: 750; }
+.experience-card p { color: var(--text-soft); font-size: 13px; margin-top: 4px; line-height: 1.5; }
+.experience-date { display: block; color: var(--muted); font-size: 12px; margin-top: 7px; }
+
+.project-list { display: grid; gap: 12px; }
+.project-entry {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--card);
+  border-radius: 15px;
+  padding: 16px;
+  min-width: 0;
+}
+.project-icon { width: 88px; height: 88px; flex: 0 0 88px; object-fit: contain; border-radius: 18px; overflow: hidden; background: #140f20; }
+.project-icon-github { display: grid; place-items: center; }
+.project-icon-github img { width: 44px; height: 44px; }
+.project-info { min-width: 0; flex: 1; }
+.project-info h3 a:hover { color: var(--accent); }
+.project-category { font-size: 12px; color: var(--accent); font-weight: 600; margin: 4px 0 6px; }
+.project-info p:not(.project-category) { font-size: 14px; line-height: 1.55; color: var(--text-soft); max-width: 720px; }
+.project-arrow { color: var(--accent); font-size: 13px; margin-left: 5px; }
+
+.contact-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.contact-links a { display: grid; gap: 3px; background: var(--card); border-radius: 11px; padding: 12px 15px; min-width: 0; }
+.contact-links span { font-size: 12px; color: var(--muted); }
+.contact-links strong { font-size: 14px; overflow-wrap: anywhere; color: var(--text); }
+.site-footer { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 14px 0 32px; color: #efe5ff; font-size: 13px; }
+
+@media (max-width: 800px) {
+  .site-shell { width: min(100% - 32px, 1040px); padding-top: 16px; }
+  .topbar { flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+  .panel { padding: 23px; }
+  .hero-main { grid-template-columns: 130px 1fr; gap: 23px; }
+  .avatar-wrap { width: 115px; height: 115px; }
+  .hero-copy h1 { font-size: clamp(39px, 7vw, 58px); }
+  .profile-modding { flex-wrap: wrap; justify-content: center; }
+  .download-lines { flex-basis: 100%; }
+  .experience-grid { grid-template-columns: 1fr; }
+  .project-entry { gap: 16px; }
+}
+
+@media (max-width: 520px) {
+  .site-shell { width: calc(100% - 24px); padding-top: 12px; }
+  .topbar { padding: 8px 10px; }
+  .github-button { width: 32px; height: 32px; }
+  .language-picker { padding: 5px 8px 5px 10px; }
+  .language-picker select { min-width: 84px; max-width: 83px; font-size: 12px; }
+  .page-layout { gap: 13px; }
+  .panel { padding: 19px 16px; border-radius: 17px; }
+  .hero-main { grid-template-columns: 1fr; gap: 15px; text-align: center; }
+  .hero-portrait { gap: 5px; }
+  .avatar-wrap { width: 108px; height: 108px; }
+  .hero-copy h1 { font-size: clamp(38px, 12vw, 56px); }
+  .about-card__body { font-size: 14px; text-align: left; }
+  .profile-actions { justify-content: center; gap: 8px; }
+  .profile-primary, .profile-secondary { padding: 9px 13px; font-size: 13px; }
+  .hero-stats { margin-top: 19px; padding-top: 15px; }
+  .profile-modding { gap: 14px; }
+  .download-lines { gap: 7px; }
+  .download-lines a { font-size: 11px; gap: 6px; padding: 9px 7px; justify-content: center; }
+  .platform-mini { width: 22px; height: 22px; }
+  .hytale-logo { width: 114px; }
+  .crafter-icon { width: 30px; height: 30px; }
+  .section-heading { margin-bottom: 13px; }
+  .section-heading h2 { font-size: 21px; }
+  .experience-card { padding: 13px; }
+  .experience-logo { width: 48px; height: 48px; flex-basis: 48px; border-radius: 16px; }
+  .project-entry { padding: 12px; gap: 12px; align-items: flex-start; }
+  .project-icon { width: 64px; height: 64px; flex-basis: 64px; }
+  .project-icon-github img { width: 32px; height: 32px; }
+  .project-info h3 { font-size: 16px; }
+  .project-info p:not(.project-category) { font-size: 13px; }
+  .contact-links { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
